@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>WFWorkflowClientVersion</key>
+	<string>1300.0.0.0</string>
+	<key>WFWorkflowMinimumClientVersion</key>
+	<integer>900</integer>
+	<key>WFWorkflowMinimumClientVersionString</key>
+	<string>900</string>
+	<key>WFWorkflowIcon</key>
+	<dict>
+		<key>WFWorkflowIconStartColor</key>
+		<integer>4282601983</integer>
+		<key>WFWorkflowIconGlyphNumber</key>
+		<integer>59848</integer>
+	</dict>
+	<key>WFWorkflowImportQuestions</key>
+	<array/>
+	<key>WFWorkflowTypes</key>
+	<array/>
+	<key>WFWorkflowInputContentItemClasses</key>
+	<array/>
+	<key>WFWorkflowActions</key>
+	<array>
+		<!-- Step 1: Ask for email subject -->
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.ask</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>E1A2B3C4-D5E6-F7A8-9012-3456789ABCDE</string>
+				<key>WFAskActionPrompt</key>
+				<string>Enter email subject</string>
+				<key>WFInputType</key>
+				<string>Text</string>
+				<key>WFAskActionDefaultAnswer</key>
+				<string>Photo from iPhone</string>
+			</dict>
+		</dict>
+		<!-- Step 2: Take Photo (output flows directly into Send Email as attachment) -->
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.takephoto</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>F2B3C4D5-E6F7-A8B9-0123-456789ABCDEF</string>
+				<key>WFCameraActionCameraDevice</key>
+				<string>Back</string>
+				<key>WFPhotoQuality</key>
+				<string>High</string>
+				<key>WFShouldShowPreview</key>
+				<true/>
+			</dict>
+		</dict>
+		<!-- Step 3: Send Email with photo attached and subject from Step 1 -->
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.sendemail</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>A3C4D5E6-F7A8-B9C0-1234-56789ABCDEF0</string>
+				<key>WFSendEmailActionToRecipients</key>
+				<array>
+					<dict>
+						<key>WFItemType</key>
+						<integer>0</integer>
+						<key>WFValue</key>
+						<dict>
+							<key>string</key>
+							<string>scansnap.wolf@icloud.com</string>
+							<key>smsAddresses</key>
+							<array/>
+							<key>emailAddresses</key>
+							<array>
+								<string>scansnap.wolf@icloud.com</string>
+							</array>
+							<key>phoneNumbers</key>
+							<array/>
+							<key>Street</key>
+							<string></string>
+							<key>State</key>
+							<string></string>
+							<key>City</key>
+							<string></string>
+							<key>Country</key>
+							<string></string>
+							<key>Zip</key>
+							<string></string>
+							<key>type</key>
+							<string>com.apple.contacts.Contact</string>
+						</dict>
+					</dict>
+				</array>
+				<key>WFSendEmailActionSubject</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{{0, 1}}</key>
+							<dict>
+								<key>OutputName</key>
+								<string>Provided Input</string>
+								<key>OutputUUID</key>
+								<string>E1A2B3C4-D5E6-F7A8-9012-3456789ABCDE</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>WFSendEmailActionShowComposeSheet</key>
+				<true/>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
